@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>মসজিদ মাসিক চাঁদা ব্যবস্থাপনা</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--tx:#1d2b22;--mu:#6b7a70;--ac:#1f7a4d;--ac2:#e3f3EA;--rd:#c0392b;--rd2:#fbe9e7;--bd:#dde3dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a15;--card:#1b2620;--tx:#e8efe9;--mu:#93a499;--ac:#4cc18a;--ac2:#1d3a2b;--rd:#ff8a7a;--rd2:#3b1f1b;--bd:#2c3a31}}
+:root[data-theme="dark"]{--bg:#121a15;--card:#1b2620;--tx:#e8efe9;--mu:#93a499;--ac:#4cc18a;--ac2:#1d3a2b;--rd:#ff8a7a;--rd2:#3b1f1b;--bd:#2c3a31}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;line-height:1.5}
+.w{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:4px 0 2px}
+.sub{color:var(--mu);font-size:13px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;align-items:center}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.st{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
+.st b{display:block;font-size:17px}.st span{font-size:12px;color:var(--mu)}
+.ok b{color:var(--ac)}.du b{color:var(--rd)}
+input,button,textarea{font:inherit;color:var(--tx)}
+input,textarea{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px 10px;width:100%}
+button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;white-space:nowrap}
+button.s{background:var(--bd);color:var(--tx)}
+button.d{background:var(--rd2);color:var(--rd)}
+.tabs{display:flex;gap:6px;margin:8px 0}
+.tabs button{flex:1;background:var(--card);color:var(--mu);border:1px solid var(--bd)}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.m{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.nm{font-weight:600}.ar{font-size:12px;color:var(--mu)}
+.badge{font-size:12px;padding:2px 8px;border-radius:99px}
+.b1{background:var(--ac2);color:var(--ac)}.b0{background:var(--rd2);color:var(--rd)}
+.pay{display:flex;gap:6px;margin-top:8px;align-items:center}
+.pay{flex-wrap:wrap}.pay input{width:95px}.pay select{width:auto;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px 6px;font:inherit;color:var(--tx)}
+details{margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;padding:6px 0}
+.f{display:grid;gap:8px;margin-top:8px}
+.empty{text-align:center;color:var(--mu);padding:20px}
+@media print{.np{display:none!important}body{background:#fff;color:#000}}
+</style>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1f7a4d"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="মসজিদ চাঁদা">
+</head>
+<body>
+<div class="w">
+  <h1>🕌 মসজিদ মাসিক চাঁদা</h1>
+  <div class="sub">গ্রামের পরিবারভিত্তিক মাসিক চাঁদা সংগ্রহের হিসাব</div>
+
+  <div class="card row"><label for="mo" style="white-space:nowrap">মাস:</label><input type="month" id="mo"></div>
+
+  <div class="g">
+    <div class="st"><b id="sE">০</b><span>প্রত্যাশিত</span></div>
+    <div class="st ok"><b id="sC">০</b><span>আদায়</span></div>
+    <div class="st du"><b id="sD">০</b><span>বাকি</span></div>
+  </div>
+  <div class="sub" id="cnt" style="margin-top:-4px"></div>
+  <div class="card m"><span>সব মাসের সর্বমোট আদায়</span><b id="sAll" style="color:var(--ac)">৳০</b></div>
+
+  <details class="np">
+    <summary>➕ নতুন পরিবার যোগ করুন</summary>
+    <div class="card f">
+      <input id="nN" placeholder="নাম (যেমন: আব্দুর রহিম)">
+      <input id="nA" placeholder="পাড়া / এলাকা">
+      <input id="nP" placeholder="মোবাইল নম্বর (ঐচ্ছিক)" inputmode="tel">
+      <input id="nM" placeholder="মাসিক চাঁদার পরিমাণ (টাকা)" inputmode="numeric">
+      <button id="add">যোগ করুন</button>
+    </div>
+  </details>
+
+  <div class="np"><input id="q" placeholder="🔍 নাম বা পাড়া দিয়ে খুঁজুন">
+  <div class="tabs"><button data-t="all" class="on">সব</button><button data-t="due">বাকি</button><button data-t="paid">পরিশোধিত</button></div></div>
+
+  <div id="list"></div>
+
+  <div class="row np" style="margin:10px 0">
+    <button class="s" id="prt" style="flex:1">🖨️ প্রিন্ট</button>
+    <button class="s" id="cp" style="flex:1">📋 রিপোর্ট কপি</button>
+  </div>
+
+  <details class="np">
+    <summary>💾 ব্যাকআপ / পুনরুদ্ধার</summary>
+    <div class="card f">
+      <div class="ar">তথ্য এই ফোন/ব্রাউজারেই সংরক্ষিত থাকে। নিরাপত্তার জন্য নিয়মিত ব্যাকআপ কপি করে রাখুন।</div>
+      <textarea id="bk" rows="4" placeholder="এখানে ব্যাকআপ কোড আসবে বা পেস্ট করুন"></textarea>
+      <div class="row"><button class="s" id="bkE" style="flex:1">ব্যাকআপ তৈরি</button><button id="bkI" style="flex:1">পুনরুদ্ধার</button></div>
+      <div class="ar" id="msg"></div>
+    </div>
+  </details>
+</div>
+<script>
+var K="mosque_chanda_v1",D={members:[],pay:{}},tab="all",armed=null;
+try{var r=localStorage.getItem(K);if(r)D=JSON.parse(r)}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+var bn=function(n){return Number(n).toLocaleString("bn-BD")};
+var tk=function(n){return "৳"+bn(n)};
+var now=new Date(),mo=$("mo");
+mo.value=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function mp(){return D.pay[mo.value]||(D.pay[mo.value]={})}
+function nextMo(s){var a=s.split("-"),y=+a[0],m=+a[1]+1;if(m>12){m=1;y++}return y+"-"+String(m).padStart(2,"0")}
+function tot(id){var t=0;for(var k in D.pay)if(D.pay[k][id]!=null)t+=D.pay[k][id];return t}
+function render(){
+  var p=D.pay[mo.value]||{},ex=0,co=0,np=0,q=$("q").value.trim().toLowerCase(),h="";
+  D.members.forEach(function(m){ex+=m.amt;if(p[m.id]!=null){co+=p[m.id];np++}});
+  var all=0;for(var k0 in D.pay)for(var i0 in D.pay[k0])all+=D.pay[k0][i0];$("sAll").textContent=tk(all);$("sE").textContent=tk(ex);$("sC").textContent=tk(co);$("sD").textContent=tk(Math.max(ex-co,0));
+  $("cnt").textContent="মোট "+bn(D.members.length)+" পরিবার · দিয়েছেন "+bn(np)+" · বাকি "+bn(D.members.length-np);
+  D.members.forEach(function(m){
+    var paid=p[m.id]!=null,tt=0,tn=0;for(var k in D.pay)if(D.pay[k][m.id]!=null){tt+=D.pay[k][m.id];tn++}
+    if(tab==="due"&&paid)return;if(tab==="paid"&&!paid)return;
+    if(q&&(m.name+" "+m.area).toLowerCase().indexOf(q)<0)return;
+    h+='<div class="card"><div class="m"><div><div class="nm">'+esc(m.name)+'</div><div class="ar">'+esc(m.area||"—")+(m.phone?" · "+esc(m.phone):"")+" · মাসিক "+tk(m.amt)+'</div><div class="ar" style="color:var(--ac)">মোট দিয়েছেন: '+tk(tt)+" ("+bn(tn)+" মাস)</div></div>"+'<span class="badge '+(paid?"b1":"b0")+'">'+(paid?"✓ "+tk(p[m.id]):"বাকি")+'</span></div>';
+    h+='<div class="pay np">';
+    if(paid)h+='<button class="s" data-u="'+m.id+'">জমা বাতিল</button>';
+    else h+='<span class="ar">প্রতি মাস</span><input type="number" inputmode="numeric" id="a'+m.id+'" value="'+m.amt+'"><select id="n'+m.id+'"><option value="1">১ মাস</option><option value="2">২ মাস</option><option value="3">৩ মাস</option><option value="6">৬ মাস</option><option value="12">১২ মাস</option></select><button data-p="'+m.id+'">জমা নিন</button>';
+    h+='<span style="flex:1"></span><button class="d" data-x="'+m.id+'">'+(armed===m.id?"নিশ্চিত?":"🗑")+'</button></div></div>';
+  });
+  $("list").innerHTML=h||'<div class="empty">'+(D.members.length?"কোনো ফলাফল নেই":"এখনো কোনো পরিবার যোগ করা হয়নি। উপরে ➕ চাপুন।")+"</div>";
+}
+$("list").onclick=function(e){
+  var b=e.target.closest("button");if(!b)return;var d=b.dataset;
+  if(d.p){var v=parseFloat($("a"+d.p).value),n=parseInt($("n"+d.p).value)||1;if(!(v>=0))return;var c=mo.value,k=0,g=0;while(k<n&&g<120){var o=D.pay[c]||(D.pay[c]={});if(o[d.p]==null){o[d.p]=v;k++}c=nextMo(c);g++}armed=null}
+  else if(d.u){delete mp()[d.u]}
+  else if(d.x){if(armed===d.x){D.members=D.members.filter(function(m){return m.id!==d.x});armed=null}else{armed=d.x;render();return}}
+  save();render();
+};
+$("add").onclick=function(){
+  var n=$("nN").value.trim(),a=parseFloat($("nM").value);
+  if(!n||!(a>=0)){alert("নাম ও চাঁদার পরিমাণ দিন");return}
+  D.members.push({id:"m"+Date.now(),name:n,area:$("nA").value.trim(),phone:$("nP").value.trim(),amt:a});
+  ["nN","nA","nP","nM"].forEach(function(i){$(i).value=""});save();render();
+};
+mo.onchange=function(){armed=null;render()};
+$("q").oninput=render;
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){tab=b.dataset.t;document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});render()}});
+$("prt").onclick=function(){window.print()};
+$("cp").onclick=function(){
+  var p=D.pay[mo.value]||{},t="মসজিদ চাঁদা রিপোর্ট — "+mo.value+"\n",co=0;
+  D.members.forEach(function(m){var ok=p[m.id]!=null;if(ok)co+=p[m.id];t+=(ok?"✓ ":"✗ ")+m.name+(m.area?" ("+m.area+")":"")+" — "+(ok?tk(p[m.id]):"বাকি")+" | মোট: "+tk(tot(m.id))+"\n"});
+  t+="মোট আদায়: "+tk(co);
+  try{navigator.clipboard.writeText(t).then(function(){$("cp").textContent="✓ কপি হয়েছে"},function(){$("bk").value=t})}catch(e){$("bk").value=t}
+};
+$("bkE").onclick=function(){$("bk").value=JSON.stringify(D);$("msg").textContent="কোডটি কপি করে নিরাপদ জায়গায় রাখুন।"};
+$("bkI").onclick=function(){try{var o=JSON.parse($("bk").value);if(!o.members||!o.pay)throw 0;D=o;save();render();$("msg").textContent="পুনরুদ্ধার সম্পন্ন।"}catch(e){$("msg").textContent="ভুল ব্যাকআপ কোড।"}};
+render();
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){navigator.serviceWorker.register("sw.js").catch(function(){})}
+</script>
+</body>
+</html>
