@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "chanda-masjid-v1";
+const CACHE_NAME = const CACHE_NAME = "chanda-masjid-v2";
 
 const FILES = [
   "./",
