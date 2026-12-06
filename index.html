@@ -104,19 +104,23 @@ function tot(id){var t=0;for(var k in D.pay)if(D.pay[k][id]!=null)t+=D.pay[k][id
 function render(){
   var p=D.pay[mo.value]||{},ex=0,co=0,np=0,q=$("q").value.trim().toLowerCase(),h="";
   D.members.forEach(function(m){ex+=m.amt;if(p[m.id]!=null){co+=p[m.id];np++}});
- 
+
 var all=0;
-for(var k0 in D.pay){
-  var monthData=D.pay[k0];
-  if(monthData && typeof monthData==="object"){
-    for(var i0 in monthData){
-      if(Object.prototype.hasOwnProperty.call(monthData,i0)){
-        var amount=Number(monthData[i0]);
-        if(Number.isFinite(amount)) all+=amount;
+
+D.members.forEach(function(m){
+  for(var k0 in D.pay){
+    var monthData=D.pay[k0];
+
+    if(monthData && monthData[m.id]!=null){
+      var amount=Number(monthData[m.id]);
+
+      if(Number.isFinite(amount)){
+        all+=amount;
       }
     }
   }
-}
+});
+
 $("sAll").textContent=tk(all);
 $("sE").textContent=tk(ex);
 $("sC").textContent=tk(co);
